@@ -4,122 +4,119 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>WorkSignal</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Bootstrap 5 CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-<body class="bg-blue-50">
+<body class="bg-light">
 
-  
-  <nav class="bg-blue-600 text-white">
-    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
-      
-      <div class="flex items-center space-x-2">
-        <div class="bg-white rounded-full p-1">
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-md navbar-dark bg-primary">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <div class="bg-white rounded-circle p-1 me-2">
           
-
         </div>
-        <span class="font-semibold text-lg">WorkSignal</span>
-      </div>
+        <span class="fw-semibold">WorkSignal</span>
+      </a>
 
-      
-      <div class="hidden md:flex items-center space-x-6 text-sm">
-        <a href="#" class="hover:underline">Beranda</a>
-        <a href="#" class="hover:underline">Lowongan</a>
-        <a href="#" class="hover:underline">Tentang</a>
-        <a href="#" class="hover:underline">Kontak</a>
-      </div>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
 
-      
-      <div class="flex items-center space-x-3 text-sm">
-        @auth
-          <a href="{{ url('/dashboard') }}" class="bg-white text-blue-600 px-4 py-1.5 rounded-md font-medium hover:bg-blue-50 transition">
-            Dashboard
-          </a>
-        @else
-          <a href="{{ route('login') }}" class="hover:underline">Login</a>
-          <a href="{{ route('register') }}" class="bg-white text-blue-600 px-4 py-1.5 rounded-md font-medium hover:bg-blue-50 transition">
-            Daftar
-          </a>
-        @endauth
+      <div id="navmenu" class="collapse navbar-collapse">
+        <ul class="navbar-nav ms-auto mb-2 mb-md-0">
+          <li class="nav-item"><a class="nav-link" href="#">Beranda</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Lowongan</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Tentang</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Kontak</a></li>
+        </ul>
+
+        <div class="d-flex ms-md-3">
+          @auth
+            <a href="{{ url('/dashboard') }}" class="btn btn-light text-primary fw-semibold ms-2">Dashboard</a>
+          @else
+            <a href="{{ route('login') }}" class="btn btn-link text-white text-decoration-none">Login</a>
+            <a href="{{ route('register') }}" class="btn btn-light text-primary fw-semibold ms-2">Daftar</a>
+          @endauth
+        </div>
       </div>
     </div>
   </nav>
 
-  
-  <section class="max-w-7xl mx-auto px-6 py-16 flex flex-col md:flex-row items-center justify-between">
-    
-    <div class="md:w-1/2 space-y-4 text-center md:text-left">
-      <h1 class="text-2xl md:text-3xl font-bold text-gray-900">
-        Dapatkan Sinyal Kerja Terbaru Langsung ke Kamu!
-      </h1>
-      <p class="text-gray-700 text-sm md:text-base">
+  <!-- Hero Section -->
+  <section class="container py-5 d-flex flex-column flex-md-row align-items-center justify-content-between">
+    <div class="col-md-6 text-center text-md-start mb-4 mb-md-0">
+      <h1 class="fw-bold text-dark">Dapatkan Sinyal Kerja Terbaru Langsung ke Kamu!</h1>
+      <p class="text-muted">
         WorkSignal bantu kamu temukan pekerjaan cepat, mudah, dan sesuai passion.
       </p>
-      <div class="flex flex-col sm:flex-row gap-3 justify-center md:justify-start pt-2">
+      <div class="d-flex flex-column flex-sm-row justify-content-center justify-content-md-start gap-2 mt-3">
         @auth
-          <a href="{{ url('/dashboard') }}" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-md font-medium text-sm transition">
-            Ke Dashboard
-          </a>
+          <a href="{{ url('/dashboard') }}" class="btn btn-primary">Ke Dashboard</a>
         @else
-          <a href="{{ route('login') }}" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-md font-medium text-sm transition">
-            Temukan Pekerjaan
-          </a>
-          <a href="{{ route('register') }}" class="bg-blue-200 hover:bg-blue-300 text-blue-800 px-5 py-2 rounded-md font-medium text-sm transition">
-            Pasang Lowongan
-          </a>
+          <a href="{{ route('login') }}" class="btn btn-primary">Temukan Pekerjaan</a>
+          <a href="{{ route('register') }}" class="btn btn-outline-primary">Pasang Lowongan</a>
         @endauth
       </div>
     </div>
 
-   
-    <div class="md:w-1/2 mt-10 md:mt-0 flex justify-center">
+    <div class="col-md-6 text-center">
       
     </div>
   </section>
 
- 
-  <footer class="bg-blue-600 text-white mt-10">
-    <div class="max-w-7xl mx-auto px-6 py-10 grid md:grid-cols-3 gap-8 text-sm">
-      
-     
-      <div>
-        <div class="flex items-center space-x-2 mb-2">
-          <div class="bg-white rounded-full p-1">
-            
+
+  <footer class="bg-primary text-white mt-5 pt-5 pb-3">
+    <div class="container">
+      <div class="row gy-4">
+       
+        <div class="col-md-4">
+          <div class="d-flex align-items-center mb-2">
+            <div class="bg-white rounded-circle p-1 me-2">
+              
+            </div>
+            <span class="fw-semibold fs-5">WorkSignal</span>
           </div>
-          <span class="font-semibold text-lg">WorkSignal</span>
+          <p class="small text-light">
+            Sinyal kariermu dimulai di sini.<br>
+            Temukan peluang kerja dengan cepat dan mudah.
+          </p>
         </div>
-        <p class="text-blue-100 text-sm">
-          Sinyal kariermu dimulai di sini.<br>
-          Temukan peluang kerja dengan cepat dan mudah.
-        </p>
+
+        
+        <div class="col-md-4">
+          <h6 class="fw-semibold mb-2">Quick Links</h6>
+          <ul class="list-unstyled small">
+            <li><a href="#" class="text-white text-decoration-none">Beranda</a></li>
+            <li><a href="#" class="text-white text-decoration-none">Lowongan</a></li>
+            <li><a href="#" class="text-white text-decoration-none">Tentang</a></li>
+            <li><a href="#" class="text-white text-decoration-none">Kontak</a></li>
+          </ul>
+        </div>
+
+        
+        <div class="col-md-4">
+          <h6 class="fw-semibold mb-2">Kontak</h6>
+          <ul class="list-unstyled small">
+            <li>📧 Email: <a href="mailto:support@worksignal.id" class="text-white fw-semibold text-decoration-none">support@worksignal.id</a></li>
+            <li>📍 Alamat: Politeknik Negeri Bali</li>
+            <li>🔗 
+              <a href="#" class="text-white text-decoration-none">Instagram</a> | 
+              <a href="#" class="text-white text-decoration-none">LinkedIn</a> | 
+              <a href="#" class="text-white text-decoration-none">Facebook</a>
+            </li>
+          </ul>
+        </div>
       </div>
 
-      
-      <div>
-        <h3 class="font-semibold mb-2">Quick Links</h3>
-        <ul class="space-y-1">
-          <li><a href="#" class="hover:underline">Beranda</a></li>
-          <li><a href="#" class="hover:underline">Lowongan</a></li>
-          <li><a href="#" class="hover:underline">Tentang</a></li>
-          <li><a href="#" class="hover:underline">Kontak</a></li>
-        </ul>
+      <hr class="border-light my-3">
+      <div class="text-center small text-light">
+        © {{ date('Y') }} WorkSignal. All rights reserved.
       </div>
-
-      
-      <div>
-        <h3 class="font-semibold mb-2">Kontak</h3>
-        <ul class="space-y-1">
-          <li>📧 Email: <a href="mailto:support@worksignal.id" class="font-medium hover:underline">support@worksignal.id</a></li>
-          <li>📍 Alamat: Politeknik Negeri Bali</li>
-          <li>🔗 <a href="#" class="hover:underline">Instagram</a> | <a href="#" class="hover:underline">LinkedIn</a> | <a href="#" class="hover:underline">Facebook</a></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="text-center text-blue-100 text-xs border-t border-blue-500 py-3">
-      © {{ date('Y') }} WorkSignal. All rights reserved.
     </div>
   </footer>
 
+  
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
